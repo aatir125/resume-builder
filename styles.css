@@ -1,0 +1,158 @@
+/* Free Resume Builder — shared styles. No frameworks, no tracking. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  line-height: 1.55;
+}
+header.site {
+  background: #0f172a;
+  color: #fff;
+  padding: 18px 20px;
+}
+header.site a { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
+header.site span { color: #94a3b8; font-weight: 400; font-size: 14px; display: block; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; }
+h1 { font-size: 28px; margin: 6px 0 8px; }
+h2 { font-size: 20px; margin-top: 32px; }
+p.lead { color: #475569; font-size: 17px; }
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0;
+}
+label { display: block; font-weight: 600; margin: 14px 0 4px; }
+input[type="text"], input[type="email"], input[type="tel"], textarea {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+}
+textarea { min-height: 90px; resize: vertical; }
+input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus {
+  outline: 2px solid #2563eb; border-color: #2563eb;
+}
+.hint { color: #64748b; font-size: 13px; margin-top: 4px; }
+button {
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 18px;
+  width: 100%;
+}
+button:hover { background: #1d4ed8; }
+button.secondary { background: #fff; color: #1e40af; border: 1px solid #cbd5e1; }
+button.secondary:hover { background: #f1f5f9; }
+.result {
+  display: none;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0;
+}
+.result.show { display: block; }
+.big { font-size: 34px; font-weight: 800; color: #1e40af; margin: 4px 0; }
+.big small { font-size: 16px; font-weight: 600; color: #475569; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+@media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+.tool-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.tool-card:hover { border-color: #2563eb; }
+.tool-card h2 { margin: 0 0 6px; font-size: 19px; color: #1e40af; }
+.tool-card p { margin: 0; color: #475569; font-size: 15px; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 18px 40px; color: #64748b; font-size: 13px; }
+footer a { color: #2563eb; }
+.back { font-size: 14px; }
+.note { background: #fefce8; border: 1px solid #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-top: 18px; }
+
+/* ---- Resume builder: form extras ---- */
+.job-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 14px 14px;
+  margin-top: 14px;
+  background: #f8fafc;
+}
+.job-block h3 { margin: 10px 0 0; font-size: 16px; color: #334155; }
+.template-switcher { display: flex; gap: 10px; margin: 18px 0 0; }
+.template-switcher button { margin-top: 0; width: auto; flex: 1; }
+.template-switcher button.active { background: #1e40af; }
+.template-switcher button:not(.active) { background: #fff; color: #1e40af; border: 1px solid #cbd5e1; }
+
+/* ---- Resume preview (screen) ---- */
+.preview-wrap { margin: 18px 0; }
+#resumePreview {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+#resumePreview .resume-contact { color: #475569; font-size: 14px; }
+#resumePreview .resume-section { margin-top: 18px; }
+#resumePreview .resume-section h3 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin: 0 0 8px;
+}
+#resumePreview .resume-job { margin-bottom: 12px; }
+#resumePreview .resume-job-title { font-weight: 700; }
+#resumePreview .resume-job-meta { color: #475569; font-size: 14px; }
+#resumePreview ul { margin: 4px 0 0; padding-left: 20px; }
+#resumePreview li { margin-bottom: 2px; }
+
+/* Modern template: clean sans-serif, blue accent, large bold name, pill skills */
+#resumePreview.template-modern { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+#resumePreview.template-modern .resume-name { font-size: 30px; font-weight: 800; color: #0f172a; line-height: 1.2; margin: 0; }
+#resumePreview.template-modern .resume-title { font-size: 17px; font-weight: 600; color: #2563eb; margin: 2px 0 6px; }
+#resumePreview.template-modern .resume-section h3 { color: #2563eb; border-bottom: 2px solid #2563eb; }
+#resumePreview.template-modern .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+#resumePreview.template-modern .skill-pills li {
+  background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+  border-radius: 999px; padding: 3px 12px; font-size: 14px; margin: 0;
+}
+
+/* Classic template: serif headings, centered name/contact, traditional single column, ATS-friendly */
+#resumePreview.template-classic { font-family: Georgia, "Times New Roman", serif; }
+#resumePreview.template-classic .resume-name {
+  font-size: 28px; font-weight: 700; color: #0f172a; text-align: center; line-height: 1.2; margin: 0;
+}
+#resumePreview.template-classic .resume-title { font-size: 16px; text-align: center; margin: 2px 0 4px; }
+#resumePreview.template-classic .resume-contact { text-align: center; }
+#resumePreview.template-classic .resume-section h3 {
+  font-family: Georgia, "Times New Roman", serif; color: #0f172a;
+  border-bottom: 1px solid #0f172a; text-align: left;
+}
+#resumePreview.template-classic .skill-list { list-style: none; margin: 0; padding: 0; }
+#resumePreview.template-classic .skill-list li { display: inline; margin: 0; }
+#resumePreview.template-classic .skill-list li + li::before { content: " · "; }
+
+/* ---- Print: show ONLY the resume preview ---- */
+@media print {
+  body { background: #fff; }
+  header.site, footer, .back, .no-print { display: none !important; }
+  main { max-width: none; margin: 0; padding: 0; }
+  #resumePreview {
+    border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0;
+  }
+  #resumePreview.template-modern .skill-pills li { border: 1px solid #94a3b8; }
+}

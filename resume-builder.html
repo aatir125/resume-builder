@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Resume Builder — Live Preview, Modern &amp; Classic Templates</title>
+<meta name="description" content="Free resume builder with a live preview. Enter your jobs, education, and skills, switch between modern and classic templates, and print or save your resume as a PDF.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Free Resume Builder</a>
+  <span>Simple, free tool — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>Resume Builder</h1>
+  <p class="lead">Fill in the form and your resume updates live below. Pick a template, then print it or save it as a PDF.</p>
+
+  <div class="note no-print">Your information never leaves your browser — nothing is uploaded or stored.</div>
+
+  <div class="card no-print" id="formCard">
+    <h2 style="margin-top:0;">Your details</h2>
+
+    <label for="fullName">Full name</label>
+    <input type="text" id="fullName" placeholder="e.g. Jordan Smith" autocomplete="name">
+
+    <label for="jobTitle">Job title</label>
+    <input type="text" id="jobTitle" placeholder="e.g. Customer Service Representative">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="e.g. jordan.smith@email.com" autocomplete="email">
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" placeholder="e.g. (555) 123-4567" autocomplete="tel">
+
+    <label for="location">City, State</label>
+    <input type="text" id="location" placeholder="e.g. Kissimmee, FL">
+
+    <label for="summary">Professional summary</label>
+    <textarea id="summary" placeholder="e.g. Friendly customer service representative with 3 years of experience helping customers in person and by phone."></textarea>
+
+    <h2>Work experience</h2>
+    <p class="hint">Add at least one job. Use two short bullet points per job about what you did and what changed.</p>
+    <div id="jobs">
+      <div class="job-block">
+        <h3>Job 1</h3>
+        <label>Job title</label>
+        <input type="text" class="job-title" placeholder="e.g. Customer Service Representative">
+        <label>Company</label>
+        <input type="text" class="job-company" placeholder="e.g. Sunshine Retail Store">
+        <label>Dates</label>
+        <input type="text" class="job-dates" placeholder="e.g. Jan 2023 – Present">
+        <label>Bullet point 1</label>
+        <input type="text" class="job-bullet1" placeholder="e.g. Helped 40+ customers a day in person and by phone.">
+        <label>Bullet point 2</label>
+        <input type="text" class="job-bullet2" placeholder="e.g. Trained 3 new team members on the register and returns.">
+      </div>
+      <div class="job-block">
+        <h3>Job 2</h3>
+        <label>Job title</label>
+        <input type="text" class="job-title" placeholder="e.g. Sales Associate">
+        <label>Company</label>
+        <input type="text" class="job-company" placeholder="e.g. River Mall Clothing">
+        <label>Dates</label>
+        <input type="text" class="job-dates" placeholder="e.g. Jun 2021 – Dec 2022">
+        <label>Bullet point 1</label>
+        <input type="text" class="job-bullet1" placeholder="e.g. Met monthly sales goals 8 months in a row.">
+        <label>Bullet point 2</label>
+        <input type="text" class="job-bullet2" placeholder="e.g. Handled returns and exchanges with a friendly attitude.">
+      </div>
+      <div class="job-block">
+        <h3>Job 3</h3>
+        <label>Job title</label>
+        <input type="text" class="job-title" placeholder="e.g. Cashier">
+        <label>Company</label>
+        <input type="text" class="job-company" placeholder="e.g. Fresh Foods Grocery">
+        <label>Dates</label>
+        <input type="text" class="job-dates" placeholder="e.g. Aug 2020 – May 2021">
+        <label>Bullet point 1</label>
+        <input type="text" class="job-bullet1" placeholder="e.g. Ran the register and balanced the cash drawer daily.">
+        <label>Bullet point 2</label>
+        <input type="text" class="job-bullet2" placeholder="e.g. Kept the checkout area clean and stocked.">
+      </div>
+    </div>
+    <button type="button" class="secondary" id="addJobBtn">+ Add another job</button>
+
+    <h2>Education</h2>
+    <label for="eduSchool">School</label>
+    <input type="text" id="eduSchool" placeholder="e.g. Kissimmee High School">
+    <label for="eduDegree">Degree / diploma</label>
+    <input type="text" id="eduDegree" placeholder="e.g. High School Diploma">
+    <label for="eduYear">Year</label>
+    <input type="text" id="eduYear" placeholder="e.g. 2020">
+
+    <h2>Skills</h2>
+    <label for="skills">Skills (separated by commas)</label>
+    <input type="text" id="skills" placeholder="e.g. Customer service, Cash handling, Microsoft Excel, Spanish">
+    <p class="hint">Separate skills with commas. They show as pills in the Modern template and as a list in the Classic template.</p>
+  </div>
+
+  <div class="template-switcher no-print" role="group" aria-label="Resume template">
+    <button type="button" id="btnModern" class="active" data-template="modern">Modern template</button>
+    <button type="button" id="btnClassic" data-template="classic">Classic template</button>
+  </div>
+
+  <div class="preview-wrap">
+    <div id="resumePreview" class="template-modern" aria-live="polite"></div>
+  </div>
+
+  <button type="button" class="no-print" id="printBtn">Print / Save as PDF</button>
+
+  <div class="no-print">
+    <h2>How it works</h2>
+    <p>Type in the form and the preview updates as you type — there is no submit button. Switch templates any time; your details stay the same. When you are happy, click "Print / Save as PDF" and choose "Save as PDF" in your browser's print dialog to download a PDF copy.</p>
+    <div class="note">Your information never leaves your browser — nothing is uploaded or stored. Check your resume carefully before sending it to an employer; this tool does not check spelling or facts.</div>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">Free Resume Builder</a> — no sign-up, nothing you type is sent anywhere.</p>
+</footer>
+<script>
+/* Resume Builder — plain JS, no tracking, no storage. */
+var MAX_JOBS = 6;
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function getVal(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+/* Read every form field into a plain data object. */
+function collectResumeData() {
+  var jobs = [];
+  var blocks = document.querySelectorAll("#jobs .job-block");
+  blocks.forEach(function (block) {
+    function q(sel) {
+      var el = block.querySelector(sel);
+      return el ? el.value.trim() : "";
+    }
+    jobs.push({
+      title: q(".job-title"),
+      company: q(".job-company"),
+      dates: q(".job-dates"),
+      bullets: [q(".job-bullet1"), q(".job-bullet2")].filter(function (b) { return b !== ""; })
+    });
+  });
+  return {
+    name: getVal("fullName"),
+    jobTitle: getVal("jobTitle"),
+    email: getVal("email"),
+    phone: getVal("phone"),
+    location: getVal("location"),
+    summary: getVal("summary"),
+    jobs: jobs,
+    eduSchool: getVal("eduSchool"),
+    eduDegree: getVal("eduDegree"),
+    eduYear: getVal("eduYear"),
+    skills: getVal("skills").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; })
+  };
+}
+
+/* Pure render: data object + template name -> resume HTML string.
+   Empty fields fall back to friendly placeholder text, never "undefined". */
+function renderResume(data, template) {
+  var name = data.name || "Your Name";
+  var jobTitle = data.jobTitle || "Your Job Title";
+  var contact = [data.email, data.phone, data.location].filter(function (x) { return x; });
+  var contactHtml = contact.length
+    ? contact.map(esc).join(" &nbsp;·&nbsp; ")
+    : "your@email.com &nbsp;·&nbsp; (555) 123-4567 &nbsp;·&nbsp; City, ST";
+  var summaryHtml = data.summary
+    ? "<p>" + esc(data.summary) + "</p>"
+    : "<p>Add a short professional summary above — two or three sentences about what you do best.</p>";
+
+  var filledJobs = data.jobs.filter(function (j) {
+    return j.title || j.company || j.dates || j.bullets.length;
+  });
+  var jobsHtml;
+  if (filledJobs.length === 0) {
+    jobsHtml = "<p>Add a job above to see it here.</p>";
+  } else {
+    jobsHtml = filledJobs.map(function (j) {
+      var meta = [j.company, j.dates].filter(function (x) { return x; }).join(" — ");
+      var bullets = j.bullets.length
+        ? "<ul>" + j.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
+        : "";
+      return '<div class="resume-job">' +
+        '<div class="resume-job-title">' + esc(j.title || "Job Title") + "</div>" +
+        (meta ? '<div class="resume-job-meta">' + esc(meta) + "</div>" : "") +
+        bullets + "</div>";
+    }).join("");
+  }
+
+  var edu = [data.eduDegree, data.eduSchool, data.eduYear].filter(function (x) { return x; });
+  var eduHtml = edu.length
+    ? "<p>" + edu.map(esc).join(" — ") + "</p>"
+    : "<p>Add your school, degree, and year above.</p>";
+
+  var skillsHtml;
+  if (data.skills.length === 0) {
+    skillsHtml = "<p>Add skills above, separated by commas.</p>";
+  } else if (template === "modern") {
+    skillsHtml = '<ul class="skill-pills">' +
+      data.skills.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+  } else {
+    skillsHtml = '<ul class="skill-list">' +
+      data.skills.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+  }
+
+  return '<div class="resume-name">' + esc(name) + "</div>" +
+    '<div class="resume-title">' + esc(jobTitle) + "</div>" +
+    '<div class="resume-contact">' + contactHtml + "</div>" +
+    '<div class="resume-section"><h3>Summary</h3>' + summaryHtml + "</div>" +
+    '<div class="resume-section"><h3>Work Experience</h3>' + jobsHtml + "</div>" +
+    '<div class="resume-section"><h3>Education</h3>' + eduHtml + "</div>" +
+    '<div class="resume-section"><h3>Skills</h3>' + skillsHtml + "</div>";
+}
+
+var currentTemplate = "modern";
+
+function updatePreview() {
+  var preview = document.getElementById("resumePreview");
+  preview.innerHTML = renderResume(collectResumeData(), currentTemplate);
+  preview.className = "template-" + currentTemplate;
+}
+
+function setTemplate(template) {
+  currentTemplate = template;
+  document.getElementById("btnModern").classList.toggle("active", template === "modern");
+  document.getElementById("btnClassic").classList.toggle("active", template === "classic");
+  updatePreview();
+}
+
+function addJob() {
+  var jobsEl = document.getElementById("jobs");
+  var count = jobsEl.querySelectorAll(".job-block").length;
+  if (count >= MAX_JOBS) return;
+  var first = jobsEl.querySelector(".job-block");
+  var clone = first.cloneNode(true);
+  clone.querySelectorAll("input").forEach(function (input) { input.value = ""; });
+  clone.querySelector("h3").textContent = "Job " + (count + 1);
+  jobsEl.appendChild(clone);
+  if (count + 1 >= MAX_JOBS) {
+    document.getElementById("addJobBtn").disabled = true;
+    document.getElementById("addJobBtn").textContent = "Maximum " + MAX_JOBS + " jobs";
+  }
+  updatePreview();
+}
+
+/* Live preview: update on every keystroke, no submit needed. */
+document.addEventListener("input", updatePreview);
+document.getElementById("btnModern").addEventListener("click", function () { setTemplate("modern"); });
+document.getElementById("btnClassic").addEventListener("click", function () { setTemplate("classic"); });
+document.getElementById("addJobBtn").addEventListener("click", addJob);
+document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+updatePreview();
+</script>
+</body>
+</html>
